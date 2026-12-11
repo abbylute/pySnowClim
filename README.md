@@ -81,9 +81,9 @@ Both approaches require meteorological forcing data and optionally accept custom
 ### Input Data Requirements
 `pySnowClim` requires time series of meteorological variables. The model accepts data in NetCDF format (Recommended) or legacy MATLAB `.mat` files.
 
-Required Variables:
-- **lrad** (kJ/m²/timestep):	Incoming longwave radiation
-- **solar** (kJ/m²/timestep):	Incoming solar radiation
+Required NetCDF variables:
+- **lrad** (kJ/m²/hour):	Incoming longwave radiation
+- **solar** (kJ/m²/hour):	Incoming solar radiation
 - **tavg** (°C):	Mean air temperature
 - **ppt** (m/timestep):	Total precipitation
 - **vs** (m/s):	Wind speed at reference height
@@ -91,6 +91,12 @@ Required Variables:
 - **huss** (kg/kg):	Specific humidity
 - **relhum** (%):	Relative humidity
 - **tdmean** (°C):	Dewpoint temperature
+
+For NetCDF, provide radiation as an hourly rate averaged over the timestep.
+The loader multiplies each rate by `hours_in_ts` to obtain the energy for that
+timestep. Divide daily radiation totals by 24 before writing them to a daily
+NetCDF forcing file. Legacy MATLAB forcing files use radiation energy per
+timestep directly.
 
 The forcing data should be organized as a NetCDF file with dimensions:
 - **time**: Temporal dimension
