@@ -34,10 +34,10 @@ The forcing file contains the following variables:
      - Units
      - Description
    * - ``lrad``
-     - kJ/m²/timestep
+     - kJ/m²/hour
      - Incoming longwave radiation
    * - ``solar``
-     - kJ/m²/timestep
+     - kJ/m²/hour
      - Incoming solar radiation
    * - ``tavg``
      - °C
@@ -60,6 +60,9 @@ The forcing file contains the following variables:
    * - ``tdmean``
      - °C
      - Dewpoint temperature
+
+The radiation units match the example NetCDF file's ``kJ m-2 hr-1`` metadata.
+The model converts these rates to energy per timestep when it reads the file.
 
 The observation file contains:
 

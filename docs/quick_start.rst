@@ -17,10 +17,10 @@ pySnowClim requires meteorological forcing data. Create a data directory structu
    ├── forcing_data.nc        # NetCDF with forcing variables
    └── parameters.json        # Model parameters (optional)
 
-The forcing data should contain these variables:
+The NetCDF forcing file should contain these variables:
 
-* ``lrad`` - Longwave radiation (kJ/m²/timestep)
-* ``solar`` - Solar radiation (kJ/m²/timestep)
+* ``lrad`` - Longwave radiation (kJ/m²/hour)
+* ``solar`` - Solar radiation (kJ/m²/hour)
 * ``tavg`` - Air temperature (°C)
 * ``ppt`` - Precipitation (m/timestep)
 * ``vs`` - Wind speed (m/s)
@@ -28,6 +28,9 @@ The forcing data should contain these variables:
 * ``huss`` - Specific humidity (kg/kg)
 * ``relhum`` - Relative humidity (%)
 * ``tdmean`` - Dewpoint temperature (°C)
+
+For daily forcing, divide daily radiation totals by 24 before writing the
+NetCDF file. The model converts the hourly rates back to timestep totals.
 
 2. Run the Model
 ~~~~~~~~~~~~~~~
